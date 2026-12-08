@@ -124,7 +124,6 @@ a:hover { color: var(--cactus); text-decoration: underline; }
 .footer-region .region-outline { fill: rgba(169,201,147,0.18); stroke: var(--leaf); stroke-width: 1.5; }
 .footer-region .region-borders { fill: none; stroke: var(--leaf); stroke-dasharray: 4 3; }
 .footer-region .region-dot { fill: #e08a76; }
-.footer-region .region-host { fill: var(--sun); stroke: var(--cactus); stroke-width: 2; }
 @media screen and (max-width: 700px) { .region-art { display: none; } .footer-region { flex-direction: column; align-items: flex-start; } }
 .region-art .region-map { width: auto; height: 120%; top: 50%; right: 2%; transform: translateY(-50%); }
 .region-art .region-map { height: 88%; top: 6%; transform: none; }
@@ -132,3 +131,19 @@ a:hover { color: var(--cactus); text-decoration: underline; }
   .anniversary { padding: 16px 18px 4px; }
   .anniversary::before { position: static; display: block; transform: none; margin-bottom: 10px; width: 46px; height: 46px; line-height: 46px; font-size: 26px; }
 }
+
+/* ---------- Host map (hosts in red; PA/DE as context) ---------- */
+.region-map .region-labels { display: none; }
+.region-art .region-places { display: inline; }
+.region-art .region-context { fill: none; stroke: var(--leaf); stroke-opacity: 0.55; stroke-width: 1; stroke-dasharray: 3 4; }
+.region-art .region-dot { fill: #e2654f; stroke: var(--cactus); stroke-width: 1.5; }
+.footer-region .region-map { width: 340px; }
+.footer-region .region-labels { display: inline; }
+.footer-region .region-labels text { font: 600 14px "Nunito Sans", sans-serif; fill: var(--sand); paint-order: stroke; stroke: var(--cactus); stroke-width: 4px; }
+.footer-region .region-labels .region-city { font-weight: 800; fill: #fff; }
+.footer-region .region-labels line { stroke: var(--leaf); stroke-width: 1; }
+.footer-region .region-context { fill: none; stroke: var(--leaf); stroke-opacity: 0.6; stroke-dasharray: 3 3; }
+.footer-region .region-dot { fill: #e2654f; stroke: var(--cactus); stroke-width: 1.5; }
+.footer-region-note { font-weight: 400; font-size: 13px; opacity: 0.85; }
+.footer-region .region-map { width: 480px; max-width: 100%; }
+.footer-region .region-labels text { font-size: 19px; stroke-width: 5px; }
