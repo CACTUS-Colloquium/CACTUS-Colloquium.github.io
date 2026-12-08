@@ -147,3 +147,19 @@ a:hover { color: var(--cactus); text-decoration: underline; }
 .footer-region-note { font-weight: 400; font-size: 13px; opacity: 0.85; }
 .footer-region .region-map { width: 480px; max-width: 100%; }
 .footer-region .region-labels text { font-size: 19px; stroke-width: 5px; }
+
+/* ---------- Soft cactus background (home page only) ---------- */
+body.home { position: relative; }
+body.home::before,
+body.home::after {
+  content: ""; position: fixed; bottom: 0; z-index: 0; pointer-events: none;
+  background: url("/images/cactus-outline.svg") no-repeat center bottom / contain;
+}
+body.home::before { right: -30px; width: 380px; height: 780px; opacity: 0.32; }
+body.home::after { left: -40px; width: 230px; height: 470px; opacity: 0.22; transform: scaleX(-1); }
+body.home .site-header { z-index: 2; }
+body.home .page-content, body.home .site-footer { position: relative; z-index: 1; }
+@media screen and (max-width: 1100px) {
+  body.home::before { width: 260px; height: 530px; opacity: 0.2; }
+  body.home::after { display: none; }
+}

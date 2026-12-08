@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 820" fill="none" stroke="#6f8f5c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <!-- body and arms -->
+  <path d="M165,780 L165,480 L108,480 Q60,480 60,432 L60,280 A25,25 0 0 1 110,280 L110,418 Q110,428 120,428 L165,428 L165,140 A35,35 0 0 1 235,140 L235,368 L280,368 Q290,368 290,358 L290,232 A25,25 0 0 1 340,232 L340,374 Q340,418 296,418 L235,418 L235,780"/>
+  <!-- ribs -->
+  <g stroke-width="3.5" stroke-dasharray="14 18" opacity="0.7">
+    <path d="M188,150 L188,760"/>
+    <path d="M212,150 L212,760"/>
+    <path d="M85,300 L85,440"/>
+    <path d="M315,252 L315,390"/>
+  </g>
+  <!-- spines -->
+  <g stroke-width="3.5">
+    <path d="M165,220 l-14,-6 M165,320 l-14,-6 M165,560 l-14,-6 M165,680 l-14,-6"/>
+    <path d="M235,250 l14,-6 M235,500 l14,-6 M235,620 l14,-6 M235,730 l14,-6"/>
+    <path d="M60,330 l-14,-6 M60,400 l-14,-6 M110,340 l12,-6"/>
+    <path d="M340,280 l14,-6 M340,345 l14,-6 M290,290 l-12,-6"/>
+    <path d="M200,105 l0,-14 M183,112 l-8,-11 M217,112 l8,-11"/>
+  </g>
+  <!-- flower -->
+  <g stroke-width="4">
+    <path d="M85,255 q-10,-14 0,-22 q10,8 0,22 M85,255 q-16,-4 -18,-14 M85,255 q16,-4 18,-14"/>
+  </g>
+  <!-- ground -->
+  <path d="M20,782 Q110,770 200,780 T380,778" stroke-width="5"/>
+  <path d="M70,800 l18,0 M280,798 l26,0 M150,806 l10,0" stroke-width="4" opacity="0.7"/>
+</svg>
