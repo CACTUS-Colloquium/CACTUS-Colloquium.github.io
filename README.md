@@ -1,328 +1,243 @@
-# CACTUS/P Webpage
+# CACTUS/P website
 
+Source for <https://cactus-colloquium.github.io/>, the site for the Capital-Area Colloquium on Trustworthy and Usable Security/Privacy.
 
-This is based on the minima theme some details at that below
+It's a [Jekyll](https://jekyllrb.com/) site, based on a customized copy of the [minima](https://github.com/jekyll/minima) theme. GitHub Pages rebuilds and publishes it automatically whenever `main` is pushed.
 
-# mimima theme
+## How the site is organized
 
+- **Each meeting is one post** in `_posts/`, named `YYYY-MM-DD-index.md` (for example `_posts/2026-12-14-index.md`).
+- **The home page always shows the newest post.** `index.md` just pulls in the latest post's content, so publishing a new meeting page makes it the home page automatically.
+- **"Prior Meetings" (`prior.md`) lists every post except the newest**, also automatically.
+- **Images and PDFs** (maps, parking flyers, sponsor logos) go in `images/`.
+- **Look and feel:**
+  - `_sass/minima/custom-styles.scss` holds the site's styles (the "Desert Garden" design).
+  - `_includes/header.html` and `_includes/footer.html` hold the header and footer.
+  - `_includes/dmv-map.svg` is the region map with past hosts.
+  - `images/cactus-outline.svg` is the cactus drawing in the home-page background.
 
-*Minima is a one-size-fits-all Jekyll theme for writers*. It's Jekyll's default (and first) theme. It's what you get when you run `jekyll new`.
+## Run and test locally
 
-***Disclaimer:** The information here may vary depending on the version you're using. Please refer to the `README.md` bundled
-within the theme-gem for information specific to your version or by pointing your browser to the Git tag corresponding to your
-version. e.g. https://github.com/jekyll/minima/blob/v2.5.0/README.md*  
-*Running `bundle show minima` will provide you with the local path to your current theme version.*
+You need Ruby and Bundler. On a Mac: `brew install ruby`.
 
-
-[Theme preview](https://jekyll.github.io/minima/)
-
-![minima theme preview](/screenshot.png)
-
-## Installation
-
-Add this line to your Jekyll site's Gemfile:
-
-```ruby
-gem "minima"
+```sh
+bundle install                          # first time, or after the Gemfile changes
+bundle exec jekyll serve --livereload
 ```
 
-And then execute:
+Then open <http://127.0.0.1:4000/>. The browser reloads when you save a file. Press Ctrl-C to stop. Changes to `_config.yml` need a restart of the server.
 
-    $ bundle
+Before pushing, check these pages:
+- **Home page** (`/`): it should show your new meeting. Check the schedule, the map image and the links.
+- **Your meeting's own page** (`/YYYY/MM/DD/index.html`).
+- **Prior Meetings** (`/prior/`): the previous meeting should now be listed there.
+- **A narrow window**, to see the phone layout.
 
+To check that the site builds without starting the server, run `bundle exec jekyll build`. The output goes to `_site/`, which is not committed.
 
-## Contents At-A-Glance
+**Troubleshooting:**
+- **`cannot load such file -- logger`** (or `csv`, `base64`, `bigdecimal`): you're on Ruby 3.4 or newer, where those gems are no longer built in. They're listed in the `Gemfile`, so `bundle install` fixes it.
+- **"Logger not initialized properly"**: a harmless warning from Jekyll 4.3 on new Ruby versions.
+- **"port is in use"**: another `jekyll serve` is already running. Stop it, or run on another port with `--port 4001 --livereload-port 35730`.
 
-Minima has been scaffolded by the `jekyll new-theme` command and therefore has all the necessary files and directories to have a new Jekyll site up and running with zero-configuration.
+## Add a new meeting page
 
-### Layouts
+1. **Copy the most recent post** to a new file named for the meeting date:
 
-Refers to files within the `_layouts` directory, that define the markup for your theme.
+   ```sh
+   cp _posts/2026-12-14-index.md _posts/2027-05-07-index.md
+   ```
 
-  - `default.html` &mdash; The base layout that lays the foundation for subsequent layouts. The derived layouts inject their contents into this file at the line that says ` {{ content }} ` and are linked to this file via [FrontMatter](https://jekyllrb.com/docs/frontmatter/) declaration `layout: default`.
-  - `home.html` &mdash; The layout for your landing-page / home-page / index-page. [[More Info.](#home-layout)]
-  - `page.html` &mdash; The layout for your documents that contain FrontMatter, but are not posts.
-  - `post.html` &mdash; The layout for your posts.
+2. **Update the front matter** at the top. `title` is what shows on the Prior Meetings list:
 
-#### Home Layout
+   ```yaml
+   ---
+   layout: page
+   title: May 7, 2027
+   ---
+   ```
 
-`home.html` is a flexible HTML layout for the site's landing-page / home-page / index-page. <br/>
+3. **Update each section** of the page, using the formats below. Remove anything specific to the old meeting, such as the anniversary callout.
 
-##### *Main Heading and Content-injection*
+4. **Preview it locally**, then commit and push to `main` (see [Publish](#publish)).
 
-From Minima v2.2 onwards, the *home* layout will inject all content from your `index.md` / `index.html` **before** the **`Posts`** heading. This will allow you to include non-posts related content to be published on the landing page under a dedicated heading. *We recommended that you title this section with a Heading2 (`##`)*.
+The skeleton of a meeting page looks like this:
 
-Usually the `site.title` itself would suffice as the implicit 'main-title' for a landing-page. But, if your landing-page would like a heading to be explicitly displayed, then simply define a `title` variable in the document's front matter and it will be rendered with an `<h1>` tag.
-
-##### *Post Listing*
-
-This section is optional from Minima v2.2 onwards.<br/>
-It will be automatically included only when your site contains one or more valid posts or drafts (if the site is configured to `show_drafts`).
-
-The title for this section is `Posts` by default and rendered with an `<h2>` tag. You can customize this heading by defining a `list_title` variable in the document's front matter.
-
-
-### Includes
-
-Refers to snippets of code within the `_includes` directory that can be inserted in multiple layouts (and another include-file as well) within the same theme-gem.
-
-  - `disqus_comments.html` &mdash; Code to markup disqus comment box.
-  - `footer.html` &mdash; Defines the site's footer section.
-  - `google-analytics.html` &mdash; Inserts Google Analytics module (active only in production environment).
-  - `head.html` &mdash; Code-block that defines the `<head></head>` in *default* layout.
-  - `custom-head.html` &mdash; Placeholder to allow users to add more metadata to `<head />`.
-  - `header.html` &mdash; Defines the site's main header section. By default, pages with a defined `title` attribute will have links displayed here.
-  - `social.html` &mdash; Renders social-media icons based on the `minima:social_links` data in the config file.
-
-
-### Sass
-
-Refers to `.scss` files within the `_sass` directory that define the theme's styles.
-
-  - `minima/skins/classic.scss` &mdash; The "classic" skin of the theme. *Used by default.*
-  - `minima/initialize.scss` &mdash; A component that defines the theme's *skin-agnostic* variable defaults and sass partials.
-    It imports the following components (in the following order):
-    - `minima/custom-variables.scss` &mdash; A hook that allows overriding variable defaults and mixins. (*Note: Cannot override styles*)
-    - `minima/_base.scss` &mdash; Sass partial for resets and defines base styles for various HTML elements.
-    - `minima/_layout.scss` &mdash; Sass partial that defines the visual style for various layouts.
-    - `minima/custom-styles.scss` &mdash; A hook that allows overriding styles defined above. (*Note: Cannot override variables*)
-
-Refer the [skins](#skins) section for more details.
-
-
-### Assets
-
-Refers to various asset files within the `assets` directory.
-
-  - `assets/css/style.scss` &mdash; Imports sass files from within the `_sass` directory and gets processed into the theme's
-    stylesheet: `assets/css/styles.css`.
-  - `assets/minima-social-icons.svg` &mdash; A composite SVG file comprised of *symbols* related to various social-media icons.
-    This file is used as-is without any processing. Refer [section on social networks](#social-networks) for its usage.
-
-
-### Plugins
-
-Minima comes with [`jekyll-seo-tag`](https://github.com/jekyll/jekyll-seo-tag) plugin preinstalled to make sure your website gets the most useful meta tags. See [usage](https://github.com/jekyll/jekyll-seo-tag#usage) to know how to set it up.
-
-
-## Usage
-
-Have the following line in your config file:
-
-```yaml
-theme: minima
-```
-
-
-### Customizing templates
-
-To override the default structure and style of minima, simply create the concerned directory at the root of your site, copy the file you wish to customize to that directory, and then edit the file.
-e.g., to override the [`_includes/head.html `](_includes/head.html) file to specify a custom style path, create an `_includes` directory, copy `_includes/head.html` from minima gem folder to `<yoursite>/_includes` and start editing that file.
-
-The site's default CSS has now moved to a new place within the gem itself, [`assets/css/style.scss`](assets/css/style.scss).
-
-In Minima 3.0, if you only need to customize the colors of the theme, refer to the subsequent section on skins. To have your
-*CSS overrides* in sync with upstream changes released in future versions, you can collect all your overrides for the Sass
-variables and mixins inside a sass file placed at `_sass/minima/custom-variables.scss` and all other overrides inside a sass file
-placed at path `_sass/minima/custom.scss`.
-
-You need not maintain entire partial(s) at the site's source just to override a few styles. However, your stylesheet's primary
-source (`assets/css/style.scss`) should contain the following:
-
-  - Front matter dashes at the very beginning (can be empty).
-  - Directive to import a skin.
-  - Directive to import the base styles (automatically loads overrides when available).
-
-Therefore, your `assets/css/style.scss` should contain the following at minimum:
-
-```sass
+```markdown
 ---
+layout: page
+title: May 7, 2027
 ---
 
-@import "minima/skins/{{ site.minima.skin | default: 'classic' }}";
-@import "minima/initialize";
+CACTUS/P Colloquium is a regional event for the Capital Area (and broader friends) to gather and discuss recent results in Usable Security and Privacy, broadly construed. The Colloquium consists of both research talks and networking events, and is hosted twice a year.
+
+**The next CACTUS will be held on May 7, 2027 at <Host University> in <City, ST>.**
+
+## Registration
+
+Registration is [open](https://forms.gle/your-form-link)!
+
+## Schedule
+
+*Long talks are 10 minutes with 5 minutes of questions, and short talks are 3 minutes with 2 minutes of questions.*
+
+* **9:00am: Arrival**
+*Coffee, tea, light pastry and fruit*
+
+...
+
+## Location, directions, and other information
+
+...
+
+## Sponsors
+
+We wish to thank ... for their support to make this event happen.
 ```
 
-#### Skins
+## Formatting reference
 
-Minima 3.0 supports defining and switching between multiple color-palettes (or *skins*).
+### Registration
 
-```
-.
-├── minima.scss
-└── minima
-    └── _syntax-highlighting.scss
-```
+While registration is open:
 
-
-A skin is a Sass file placed in the directory `_sass/minima/skins` and it defines the variable defaults related to the "color"
-aspect of the theme. It also embeds the Sass rules related to syntax-highlighting since that is primarily related to color and
-has to be adjusted in harmony with the current skin.
-
-The default color palette for Minima is defined within `_sass/minima/skins/classic.scss`. To switch to another available skin,
-simply declare it in the site's config file. For example, to activate `_sass/minima/skins/dark.scss` as the skin, the setting
-would be:
-
-```yaml
-minima:
-  skin: dark
+```markdown
+Registration is [open](https://forms.gle/your-form-link)!
 ```
 
-As part of the migration to support skins, some existing Sass variables have been retired and some **have been redefined** as
-summarized in the following table:
+Once it closes, keep the link in an HTML comment so it's easy to reopen:
 
-Minima 2.0      | Minima 3.0
---------------- | ----------
-`$brand-color`  | `$link-base-color`
-`$grey-*`       | `$brand-*`
-`$orange-color` | *has been removed*
-
-##### Available skins
-
-- classic
-- dark
-- solarized
-- solarized-dark
-
-### Customize navigation links
-
-This allows you to set which pages you want to appear in the navigation area and configure order of the links.
-
-For instance, to only link to the `about` and the `portfolio` page, add the following to your `_config.yml`:
-
-```yaml
-header_pages:
-  - about.md
-  - portfolio.md
+```markdown
+Registration is (mostly) closed for this semester's event. Contact Michelle and Adam if you would like to request an exception. <!-- [open](https://forms.gle/your-form-link)! -->
 ```
 
+### Schedule
 
-### Change default date format
+The schedule is a bulleted list, and the site styles it automatically. Each block is drawn as a card, and blocks with no talks (arrival, breaks, lunch) are drawn as lighter cards. The styling only applies when the list comes directly after the `## Schedule` heading and the italic talk-length line. Keep that order and that exact heading.
 
-You can change the default date format by specifying `site.minima.date_format`
-in `_config.yml`.
+Within the list:
+- **Block lines:** each block is a top-level bullet with a bold time range and label.
+- **Talks:** list them under their block as `Name -- Affiliation`.
+- **Titles:** put each title one level further in, in italics and quotes.
+- **Spacing:** leave a blank line between blocks.
 
-```
-# Minima date format
-# refer to http://shopify.github.io/liquid/filters/date/ if you want to customize this
-minima:
-  date_format: "%b %-d, %Y"
-```
+```markdown
+## Schedule
 
+*Long talks are 10 minutes with 5 minutes of questions, and short talks are 3 minutes with 2 minutes of questions.*
 
-### Extending the `<head />`
+* **9:00am: Arrival**
+*Coffee, tea, light pastry and fruit*
 
-You can *add* custom metadata to the `<head />` of your layouts by creating a file `_includes/custom-head.html` in your source directory. For example, to add favicons:
+* **9:15am-9:30am: Welcome and Intros**
 
-1. Head over to [https://realfavicongenerator.net/](https://realfavicongenerator.net/) to add your own favicons.
-2. [Customize](#customization) default `_includes/custom-head.html` in your source directory and insert the given code snippet.
+* **9:30am-10:00am: Research Talks:**
+  * Jane Doe -- University of Maryland
+    * *"Title of a Long Talk"*
+  * John Roe -- Johns Hopkins University
+    * *"Another Long Talk"*
 
+* **10:00am-10:20am: WiP/Short Talks**
+  * Alex Smith -- The George Washington University
+    * *"Title TBD"*
 
-### Enabling comments (via Disqus)
+* **10:20am-11:00am: Break**
 
-Optionally, if you have a Disqus account, you can tell Jekyll to use it to show a comments section below each post.
+* **12:00pm-1:30pm: Lunch**
 
-To enable it, add the following lines to your Jekyll site:
+* **3:00pm-3:30pm: Birds of a Feather (BoF) Session 1**
 
-```yaml
-  disqus:
-    shortname: my_disqus_shortname
-```
+* **4:00pm-4:15pm: Closing Remarks**
 
-You can find out more about Disqus' shortnames [here](https://help.disqus.com/installation/whats-a-shortname).
-
-Comments are enabled by default and will only appear in production, i.e., `JEKYLL_ENV=production`
-
-If you don't want to display comments for a particular post you can disable them by adding `comments: false` to that post's YAML Front Matter.
-
-:warning: `url`, e.g. `https://example.com`, must be set in you config file for Disqus to work.
-
-### Author Metadata
-
-From `Minima-3.0` onwards, `site.author` is expected to be a mapping of attributes instead of a simple scalar value:
-
-```yaml
-author:
-  name: John Smith
-  email: "john.smith@foobar.com"
+* **4:15pm: Departure**
 ```
 
-To migrate existing metadata, update your config file and any reference to the object in your layouts and includes as summarized below:
+Timing conventions from past meetings:
+- **Long talks** get 15-minute slots (10 minutes plus 5 minutes of questions). **Short talks** get 5-minute slots.
+- **Within a session,** long talks are grouped under "Research Talks" and short talks under "WiP/Short Talks".
+- **Constraints:** check the talk sign-up sheet for speakers who can only attend in the morning or afternoon.
 
-Minima 2.x    | Minima 3.0
-------------- | -------------------
-`site.author` | `site.author.name`
-`site.email`  | `site.author.email`
+### Location and directions
 
+- **Venue:** give the building and room, in bold.
+- **Getting there:** add a bullet each for driving and parking, rideshare drop-off, and transit.
+- **Images:** add an annotated campus map if you have one.
 
-### Social networks
+Use paths starting with `/` for images and files in `images/`. The same content appears both on the home page and on the meeting's own page, and relative paths only work on one of them.
 
-You can add links to the accounts you have on other sites, with respective icon, by adding one or more of the following options in your config.
-From `Minima-3.0` onwards, the usernames are to be nested under `minima.social_links`, with the keys being simply the social-network's name:
+```markdown
+All events will take place at <Campus> in **<Building>, Room <N>**.
 
-```yaml
-minima:
-  social_links:
-    twitter: jekyllrb
-    github: jekyll
-    stackoverflow: "11111"
-    dribbble: jekyll
-    facebook: jekyll
-    flickr: jekyll
-    instagram: jekyll
-    linkedin: jekyll
-    pinterest: jekyll
-    telegram: jekyll
-    microdotblog: jekyll
-    keybase: jekyll
+ * **Driving:** ...
+ * **Uber/Lyft or drop-off:** ...
+ * **Train/Metro:** ...
 
-    mastodon:
-     - username: jekyll
-       instance: example.com
-     - username: jekyll2
-       instance: example.com
-
-    gitlab:
-     - username: jekyll
-       instance: example.com
-     - username: jekyll2
-       instance: example.com
-
-    youtube: jekyll
-    youtube_channel: UC8CXR0-3I70i1tfPg1PAE1g
-    youtube_channel_name: CloudCannon
+<center>
+<img src="/images/Host-Campus-Map-2027.jpg" alt="Campus map with the walking route to the venue" width="80%">
+</center>
 ```
 
+Shrink large photos and screenshots before adding them; a few hundred KB is plenty. On a Mac:
 
-### Enabling Google Analytics
-
-To enable Google Analytics, add the following lines to your Jekyll site:
-
-```yaml
-  google_analytics: UA-NNNNNNNN-N
+```sh
+sips -s format jpeg -s formatOptions 80 --resampleWidth 1100 big.png --out images/Host-Campus-Map-2027.jpg
 ```
 
-Google Analytics will only appear in production, i.e., `JEKYLL_ENV=production`
+### Sponsors
 
-### Enabling Excerpts on the Home Page
+```markdown
+## Sponsors
 
-To display post-excerpts on the Home Page, simply add the following to your `_config.yml`:
+We wish to thank the [Sponsor Name](https://sponsor.example.edu/) for their support to make this event happen.
 
-```yaml
-show_excerpts: true
+<center>
+<img class="sponsor-img" src="/images/sponsor-logo.png" width="40%">
+</center>
 ```
 
+### Highlighted callout box
 
-## Contributing
+For a special note, wrap it in a `div` with the `anniversary` class, like the 5th-anniversary note on the Dec 2026 page. The `markdown="1"` part lets you use Markdown inside the box. It's displayed as a yellow box with a red "5" badge; change the badge in `custom-styles.scss` (`.anniversary::before`) if you reuse it for something else.
 
-Bug reports and pull requests are welcome on GitHub at https://github.com/jekyll/minima. This project is intended to be a safe, welcoming space for collaboration, and contributors are expected to adhere to the [Contributor Covenant](http://contributor-covenant.org) code of conduct.
+```markdown
+<div class="anniversary" markdown="1">
+**Bold lead-in.** The rest of the note, with [links](/2021/12/14/index.html) if you like.
+</div>
+```
 
-## Development
+## Publish
 
-To set up your environment to develop this theme, run `script/bootstrap`.
+Commit and push to `main`. GitHub Pages rebuilds the site within a minute or two. To check the build status:
 
-To test your theme, run `script/server` (or `bundle exec jekyll serve`) and open your browser at `http://localhost:4000`. This starts a Jekyll server using your theme and the contents. As you make modifications, your site will regenerate and you should see the changes in the browser after a refresh.
+```sh
+gh api repos/CACTUS-Colloquium/CACTUS-Colloquium.github.io/pages/builds/latest --jq '.status, .error.message'
+```
 
-## License
+`built` means it's live, and `errored` gives the reason. You can also check the repo's **Settings → Pages** page on GitHub.
 
-The theme is available as open source under the terms of the [MIT License](http://opensource.org/licenses/MIT).
+> **GitHub builds the site differently from your machine.** GitHub Pages uses its own fixed setup: Jekyll 3.x with an older Sass compiler (LibSass). In the `.scss` files, stick to plain CSS:
+> - **Don't use** `@use`, `math.div()`, or other newer Sass features. They work locally and then break on GitHub.
+> - **For division,** multiply instead (`$x * 0.5`), or use CSS `calc()`.
+>
+> After a styling change, check the live site once the build finishes.
+
+## Update the host map
+
+The map in the header and footer marks every institution that has hosted CACTUS/P. It's generated from US Census state boundaries by `script/host-map/make.mjs`. When a new institution hosts:
+
+1. **Edit `script/host-map/make.mjs`:**
+   - Add the host to `HOSTS`, with a tooltip, longitude and latitude.
+   - If the host is in a new city, add an entry to `LABELS` as well.
+   - For a host that has hosted before, just add the date to its tooltip.
+2. **Regenerate the map** (needs Node.js):
+
+   ```sh
+   cd script/host-map
+   npm install
+   npm run build
+   ```
+
+   This rewrites `_includes/dmv-map.svg`.
+3. **Preview locally** and adjust the label offsets (`dx`/`dy`) if labels overlap. Then commit both files.
+
+The visible area (`LON0`/`LON1`/`LAT0`/`LAT1`) currently covers northern Virginia up to just north of Pittsburgh. Widen it if a host is outside that box.

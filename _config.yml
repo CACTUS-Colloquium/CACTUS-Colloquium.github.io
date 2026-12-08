@@ -61,3 +61,19 @@ theme: minima
 plugins:
  - jekyll-feed
  - jekyll-seo-tag
+
+# Repo files that should not be published as part of the site.
+# (Listing them here replaces Jekyll's defaults, so those are repeated.)
+exclude:
+  - script/
+  - README.md
+  - History.markdown
+  - CODE_OF_CONDUCT.md
+  - LICENSE.txt
+  - minima.gemspec
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/
+  - vendor/
+  - .sass-cache/
+  - .jekyll-cache/

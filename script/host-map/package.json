@@ -1,0 +1,8 @@
+{
+  "name": "cactus-host-map",
+  "private": true,
+  "type": "module",
+  "description": "Generates _includes/dmv-map.svg, the region map with past host institutions",
+  "scripts": { "build": "node make.mjs" },
+  "dependencies": { "d3-geo": "^3.1.1", "topojson-client": "^3.1.0", "us-atlas": "^3.0.1" }
+}
